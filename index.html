@@ -98,20 +98,41 @@ button:focus-visible{outline:2px solid #8f4fd0;outline-offset:2px}
 @keyframes coinShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.coinw,.coinw::after,.coinw::before{animation:none}}
 .cnt{display:contents}
-.big strong{font-size:34px;line-height:36px;font-weight:700;color:#fff}
-.big em{font-style:normal;font-size:22px;line-height:24px;font-weight:700;color:#FCFCFE;margin-bottom:2px}
+.big strong{font-size:18px;line-height:20px;font-weight:600;color:#fff}
+.big em{font-style:normal;font-size:12px;line-height:14px;font-weight:700;color:#FCFCFE;margin-bottom:2px}
 .ptcard{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:16px;border-radius:16px;background:linear-gradient(rgba(255,255,255,.04),rgba(254,252,255,.2));border:1px solid rgba(235,235,245,.18);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);text-align:left;color:#FCFCFE}
 .ptcard .l{color:#F29104;font-size:13px;line-height:15px;font-weight:700;display:flex;align-items:center;gap:2px}
-.ptcard .v{display:flex;align-items:center;gap:4px;font-size:18px;line-height:20px;font-weight:600;margin-top:2px}
-.ptcard .v .u{font-size:12px;line-height:14px;font-weight:700}
+.ptcard .v{display:flex;align-items:center;gap:4px;font-size:34px;line-height:36px;font-weight:700;margin-top:2px}
+.ptcard .v .u{font-size:22px;line-height:24px;font-weight:700}
 .ptcard .pa{display:flex;align-items:center;gap:2px;margin-top:2px;color:#CBCBCB;white-space:nowrap}.ptcard .pa span{font-size:12px;line-height:14px;font-weight:400}.ptcard .pa b{display:flex;align-items:center;gap:2px;font-size:11px;line-height:13px;font-weight:600}.ptcard .pa .aed{width:10px;height:9px}
 .ptcard img{width:91px;height:53px;object-fit:contain}
+.ptcard .flip{perspective:700px}
+.ptcard .flipper{display:grid;transform-style:preserve-3d;animation:flipLoop 7s infinite}
+.ptcard .face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ptcard .face.f2{transform:rotateX(180deg)}
+.ptcard .v .aed{width:24px;height:22px;flex:none}
+@keyframes flipLoop{0%,40%{transform:rotateX(0);animation-timing-function:cubic-bezier(.65,0,.25,1)}50%,90%{transform:rotateX(180deg);animation-timing-function:cubic-bezier(.65,0,.25,1)}100%{transform:rotateX(360deg)}}
+@media (prefers-reduced-motion:reduce){.ptcard .flipper{animation:none}}
+.saved{display:flex;align-items:center;gap:10px;text-align:left}
+.saved .coinw img{display:block;width:36px;height:36px}
+.saved .stx{display:block}
+.saved .big{display:flex;align-items:center;gap:3px;margin-top:2px}
+.saved .big .aed{width:16px;height:14px;flex:none}
+.saved .cnt{display:flex;align-items:baseline;gap:2px}
+.sumrow{display:flex;gap:12px;margin-top:16px}
+.tiles .eq{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:2px;font-size:11px;line-height:13px;font-weight:500;opacity:.85}
+.tiles .eq .aed{width:10px;height:9px;flex:none}
+.amt .av{display:flex;align-items:center;gap:2px;white-space:nowrap}
+.sumrow>*{flex:1 1 0;min-width:0}
+.ptot{padding-left:12px;border-left:1px solid rgba(255,255,255,.18)}
+.bagi{display:block;width:36px;height:36px;flex:none}
+.bagi svg{display:block;width:100%;height:100%}
 .ibtn{width:20px;height:20px;display:inline-grid;place-items:center;border-radius:10px}
 /* loyalty chart */
 .bars{display:flex;align-items:flex-end;gap:5px;height:160px;margin-top:2px}
 .bars button,.gbars button,.dwrap path{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .bars button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;position:relative}
-.bars i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(#FDB236,#F08A00);}
+.bars i{display:block;width:72%;border-radius:6px 6px 2px 2px;background:linear-gradient(#FDB236,#F08A00);}
 .bars button.dim i{opacity:.35}
 .bars .tip{position:absolute;bottom:calc(var(--h) + 6px);left:50%;transform:translateX(-50%);background:#fff;color:var(--p);font-size:11px;font-weight:700;padding:3px 6px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .mlab{display:flex;gap:5px;margin-top:6px}
@@ -236,7 +257,7 @@ button:focus-visible{outline:2px solid #8f4fd0;outline-offset:2px}
 .tcard .tot em{font-style:normal;font-size:16px}
 .gbars{display:flex;align-items:flex-end;gap:8px;height:168px;margin-top:6px}
 .gbars button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
-.gbars i{display:block;border-radius:4px;background:#11822B}
+.gbars i{display:block;width:19px;margin:0 auto;border-radius:4px;background:#11822B}
 .gbars.sel button i{background:#B5DEBF}.gbars.sel button.on i{background:#11822B}
 .gbars .tip{position:absolute;bottom:calc(var(--h) + 4px);left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:1px}
 .glab{display:flex;gap:8px;margin-top:6px}
@@ -335,9 +356,9 @@ function genYear(y,lastMonth,loyalty){
   tx.sort((a,b)=>(b.m-a.m)||(b.day-a.day));
   DATA[y]=tx;
 }
-genYear(2026,10,true);genYear(2025,11,true);genYear(2024,11,false);DATA[2023]=[];
+genYear(2026,10,true);genYear(2025,11,true);genYear(2024,11,false);genYear(2027,1,true);DATA[2023]=[];
 /* Marketplace items delivered on a Scheduled Delivery slot: the only combined order type */
-YEARS_ALL:for(const y of [2026,2025,2024]){let n=0;for(const t of DATA[y]){if(t.kind==='order'&&t.v==='marketplace'&&n++%2===0){t.v='combo';if(!t.deliv)t.deliv=15}}}
+YEARS_ALL:for(const y of [2027,2026,2025,2024]){let n=0;for(const t of DATA[y]){if(t.kind==='order'&&t.v==='marketplace'&&n++%2===0){t.v='combo';if(!t.deliv)t.deliv=15}}}
 {const first=DATA[2026].find(t=>t.kind==='order'&&t.online);if(first){first.v='combo';if(!first.deliv)first.deliv=15}}
 /* First page of 2026 mirrors the Figma list: combined order, in-store, Yalla redeemed, in-store redeemed, Scheduled, points expired */
 {const top=DATA[2026].filter(t=>t.kind==='order').slice(0,5);
@@ -357,7 +378,7 @@ for(const y in DATA) for(const t of DATA[y]) if(t.kind==='order'&&!t.online){t.d
 /* In-store purchases only appear when they earned or redeemed points */
 for(const y in DATA) DATA[y]=DATA[y].filter(t=>!(t.kind==='order'&&!t.online&&!t.earned&&!t.red));
 const hasV=(t,k)=>t.v===k||(t.v==='combo'&&(k==='scheduled'||k==='marketplace'));
-const YEARS=[2026,2025,2024,2023];
+const YEARS=[2027,2026,2025,2024,2023];
 const NODATA=()=>`<div class="nodata"><img src="${A.illo}" alt="" width="272" height="240"><h4>No transactions available</h4><p>Pick another year or month to see your activity.</p></div>`;
 const saveOf=t=>t.kind==='order'?r2(t.disc+t.promo+t.deliv):0;
 
@@ -401,7 +422,7 @@ function title(t){return t.kind==='expired'?'Points expired':t.online?'Online Pu
 function rowCard(t,mode){
   if(t.kind==='expired') return `<div class="card" data-card="${t.id}"><div class="row"><div class="ico">${icon(t)}</div><div class="rt"><b>Points expired</b><div class="d">${dstr(t)}</div></div><div class="amt r">-${fmt(t.pts)} Pts<small>or ${money(ptsAed(t.pts))}</small></div></div></div>`;
   if(mode==='loy'){
-    const a=S.metric==='earned'?`+${fmt(t.earned)} pts<small>or ${money(ptsAed(t.earned))}</small>`:`${fmt(t.red)} pts<small>or ${money(ptsAed(t.red))}</small>`;
+    const a=S.metric==='earned'?`+${fmt(t.earned)} pts<small>or ${money(ptsAed(t.earned))}</small>`:`<span class="av">${money(ptsAed(t.red))}</span><small>or ${fmt(t.red)} pts</small>`;
     return `<div class="card" data-card="${t.id}"><div class="row"><div class="ico">${icon(t)}</div><div class="rt"><b>${title(t)}</b><div class="d">${dstr(t)}</div></div><div class="amt ${S.metric==='earned'?'o':'pr'}">${a}</div></div></div>`;
   }
   const open=S.open===t.id,sv=saveOf(t);
@@ -441,7 +462,7 @@ function listHead(label,clear){
 }
 function hdrTop(){
   return `<div class="nav"><button class="bk" data-a="back" aria-label="Back to MyCoop Rewards">${back('#fff')}</button><h2>Transaction History</h2><button class="rti" aria-label="About recent transactions" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path opacity="0.5" fill="#FCFCFE" fill-rule="evenodd" clip-rule="evenodd" d="M12.833 6.99984C12.833 10.2215 10.221 12.8332 7 12.8332C3.778 12.8332 1.167 10.2215 1.167 6.99984C1.167 3.77818 3.778 1.1665 7 1.1665C10.221 1.1665 12.833 3.77818 12.833 6.99984ZM7 10.354C7.241 10.354 7.437 10.1581 7.437 9.9165V6.4165C7.437 6.17488 7.241 5.979 7 5.979C6.758 5.979 6.562 6.17488 6.562 6.4165V9.9165C6.562 10.1581 6.758 10.354 7 10.354ZM7 4.08317C7.322 4.08317 7.583 4.34434 7.583 4.6665C7.583 4.98867 7.322 5.24984 7 5.24984C6.678 5.24984 6.417 4.98867 6.417 4.6665C6.417 4.34434 6.678 4.08317 7 4.08317Z"/></svg></button><button class="yr" aria-haspopup="listbox" data-a="sheet" data-k="year" aria-label="Change year, currently ${S.year}">${S.year} ${down('#fff')}</button></div>
-  <div class="seg" role="tablist" style="--i:${['all','loyalty','savings'].indexOf(S.tab)}"><i class="thumb"></i>${['all','loyalty','savings'].map(k=>`<button role="tab" class="${S.tab===k?'on':''}" aria-selected="${S.tab===k}" data-a="tab" data-k="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>`;
+  <div class="seg" role="tablist" style="--i:${['all','loyalty','savings'].indexOf(S.tab)}"><i class="thumb"></i>${['all','loyalty','savings'].map(k=>`<button role="tab" class="${S.tab===k?'on':''}" aria-selected="${S.tab===k}" data-a="tab" data-k="${k}">${k==='all'?'Summary':k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>`;
 }
 
 /* ---------- screens ---------- */
@@ -452,12 +473,12 @@ function more(){
    <button class="hot" data-a="sheet" data-k="info" style="left:24px;top:128px;width:150px;height:22px" aria-label="About MyCoop points"></button></div><div class="tabbar"><img src="${A.moreTab}" alt="Tab bar"></div>`;
 }
 function allTab(){
-  const tx=yearTx(),sav=tx.reduce((s,t)=>s+saveOf(t),0),pts=tx.reduce((s,t)=>s+(t.earned||0),0);
+  const tx=yearTx(),tot=tx.reduce((s,t)=>s+(t.kind==='order'?(t.val||0):0),0),sav=tx.reduce((s,t)=>s+saveOf(t),0),pts=tx.reduce((s,t)=>s+(t.earned||0),0);
   const [i,d]=fmt(sav).split('.');
   const items=filtered(tx);
   return `<div class="hdr" style="--hbg:url(${A.hbg})">${hdrTop()}
-   <button class="saved" data-a="tab" data-k="savings" aria-label="Total savings, open Savings"><small>You saved this year</small><div class="big"><span class="coinw"><img src="${A.coin}" alt=""></span><span class="cnt" data-ck="allsav" data-v="${sav}" data-m="split"><strong>${i}</strong><em>.${d}</em></span></div></button>
-   <div class="ptcard" role="group"><button data-a="tab" data-k="loyalty" style="text-align:left;color:#fff;flex:1" aria-label="Points earned, open Loyalty"><div class="l">Points earned<span style="width:14px"></span></div><div class="v"><span class="cnt" data-ck="allpts" data-z="1" data-v="${pts}">${pts?fmt(pts):'0'}</span><span class="u">pts</span></div><div class="pa"><span>or</span><b>${money(ptsAed(pts))}</b></div></button><button class="ibtn" data-a="sheet" data-k="info" aria-label="How points work" style="position:absolute;left:103px;top:13.5px">${info('#FCFCFE')}</button><img src="${A.logo}" alt="MyCoop Rewards"></div></div>
+   <div class="ptcard" role="group" style="margin-top:0"><button data-a="tab" data-k="loyalty" style="text-align:left;color:#fff;flex:1" aria-label="Points earned, open Loyalty"><div class="l">Points earned<span style="width:14px"></span></div><div class="flip"><div class="flipper"><div class="face f1"><div class="v"><span class="cnt" data-ck="allpts" data-z="1" data-v="${pts}">${pts?fmt(pts):'0'}</span><span class="u">pts</span></div><div class="pa"><span>or</span><b>${money(ptsAed(pts))}</b></div></div><div class="face f2" aria-hidden="true"><div class="v">${aed}<span>${fmt(ptsAed(pts))}</span></div><div class="pa"><span>or</span><b>${pts?fmt(pts):'0'} pts</b></div></div></div></div></button><button class="ibtn" data-a="sheet" data-k="info" aria-label="How points work" style="position:absolute;left:103px;top:13.5px">${info('#FCFCFE')}</button><img src="${A.logo}" alt="MyCoop Rewards"></div>
+   <div class="sumrow"><button class="saved" data-a="tab" data-k="savings" aria-label="Total savings, open Savings"><span class="bagi"><svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><defs><linearGradient id="wlO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC764"/><stop offset="1" stop-color="#F28A00"/></linearGradient><linearGradient id="wlP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A046CC"/><stop offset="1" stop-color="#5A1478"/></linearGradient></defs><ellipse cx="18" cy="33.8" rx="12" ry="1.5" fill="#000" opacity=".22"/><rect x="6" y="8" width="24" height="20" rx="4" fill="url(#wlP)"/><image href="${A.coin}" x="9.5" y="1.5" width="17" height="17"/><rect x="3.5" y="11" width="29" height="21" rx="4.5" fill="url(#wlO)"/><path d="M3.5 27.4H32.5v.1a4.5 4.5 0 0 1-4.5 4.5H8a4.5 4.5 0 0 1-4.5-4.5z" fill="#B65F00" opacity=".3"/><path d="M5.5 16.2h25" stroke="#B65F00" stroke-opacity=".35" stroke-width="1"/><path d="M6.5 14.4h3.8l-.5 12a1.2 1.2 0 0 1-1.2 1.1h-.4a1.2 1.2 0 0 1-1.2-1.1z" fill="#fff" opacity=".28"/><path d="M8 12.3h20" stroke="#fff" stroke-opacity=".35" stroke-width=".9" stroke-linecap="round"/><rect x="24" y="17.5" width="11" height="8" rx="3.5" fill="url(#wlP)"/><path d="M26.4 18.8h5.6" stroke="#fff" stroke-opacity=".3" stroke-width=".8" stroke-linecap="round"/><circle cx="28.7" cy="21.8" r="1.5" fill="#FFE9C7"/></svg></span><span class="stx"><small>You saved this year</small><span class="big">${aed}<span class="cnt" data-ck="allsav" data-v="${sav}" data-m="split"><strong>${i}</strong><em>.${d}</em></span></span></span></button><div class="saved ptot"><span class="bagi"><svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><defs><linearGradient id="bgO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC764"/><stop offset="1" stop-color="#F28A00"/></linearGradient><linearGradient id="bgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A046CC"/><stop offset="1" stop-color="#5A1478"/></linearGradient></defs><ellipse cx="20" cy="34" rx="11.5" ry="1.5" fill="#000" opacity=".22"/><path d="M2.8 6.2h3.6a1.2 1.2 0 0 1 1.15.85L9 12" fill="none" stroke="url(#bgP)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.4 26.8h17.6" fill="none" stroke="url(#bgP)" stroke-width="1.8" stroke-linecap="round"/><path d="M8.4 11h23.2a1.5 1.5 0 0 1 1.46 1.84l-2.2 9.6a2.2 2.2 0 0 1-2.14 1.7H12.9a2.2 2.2 0 0 1-2.15-1.74L8.4 11z" fill="url(#bgO)"/><path d="M10 15.2h22.7M10.9 19.4h20.9M15 11.5l.6 12M20.6 11.5v12M26 11.5l-.5 12" fill="none" stroke="#B65F00" stroke-opacity=".45" stroke-width="1"/><path d="M11.6 21h18.9l-.5 1.4a2.2 2.2 0 0 1-2.14 1.7H12.9a2.2 2.2 0 0 1-2.15-1.74z" fill="#B65F00" opacity=".3"/><path d="M10.2 13.6h3.4l.9 6.4h-2.6a.8.8 0 0 1-.8-.6z" fill="#fff" opacity=".3"/><path d="M8.4 11h23.2a1.5 1.5 0 0 1 1.46 1.84l-.3 1.36H8.9z" fill="url(#bgP)"/><path d="M9.6 11.9h21.2" stroke="#fff" stroke-opacity=".3" stroke-width=".8" stroke-linecap="round"/><circle cx="14.2" cy="30.4" r="2.6" fill="url(#bgP)"/><circle cx="26.8" cy="30.4" r="2.6" fill="url(#bgP)"/><circle cx="13.6" cy="29.7" r="1" fill="#fff" opacity=".45"/><circle cx="26.2" cy="29.7" r="1" fill="#fff" opacity=".45"/></svg></span><span class="stx"><small>Total purchased</small><span class="big">${aed}<span class="cnt" data-ck="alltot" data-v="${tot}" data-m="split"><strong>${fmt(tot).split('.')[0]}</strong><em>.${fmt(tot).split('.')[1]}</em></span></span></span></div></div></div>
    <div class="body">${tx.length?chips()+listBlock(items,'all',''):NODATA()}</div>`;
 }
 function loyTab(){
@@ -475,7 +496,7 @@ function loyTab(){
   const lbl={earned:'Earned',redeemed:'Redeemed',expired:'Expired'}[S.metric];
   return `<div class="hdr" style="--hbg:url(${A.hbg})">${hdrTop()}
    <div class="bars">${bars}</div><div class="mlab">${MON.map(m=>`<span>${m}</span>`).join('')}</div>
-   <div class="tiles">${[['earned','Earned points','+'],['redeemed','Redeemed points',''],['expired','Expired points','-']].map(([k,l,s])=>`<button class="${S.metric===k?'on':''}" data-mk="tl${k}" data-a="metric" data-k="${k}" aria-pressed="${S.metric===k}"><small>${l}</small><b>${empty?'0':`<span class="cnt" data-ck="t${k}" data-v="${tot(k)}" data-pre="${s}">${s}${fmt(tot(k))}</span>`}</b></button>`).join('')}</div>
+   <div class="tiles">${[['earned','Earned points','+'],['redeemed','Redeemed points',''],['expired','Expired points','-']].map(([k,l,s])=>`<button class="${S.metric===k?'on':''}" data-mk="tl${k}" data-a="metric" data-k="${k}" aria-pressed="${S.metric===k}"><small>${l}</small><b>${empty?'0':`<span class="cnt" data-ck="t${k}" data-v="${tot(k)}" data-pre="${s}">${s}${fmt(tot(k))}</span>`}</b><span class="eq"><span>or</span>${money(ptsAed(empty?0:tot(k)))}</span></button>`).join('')}</div>
    <div class="hfoot"><img src="${A.logoH}" alt="MyCoop Rewards"><span>${S.month===null?'Pick a measure to see it by month':'Tap the month again to clear it'}</span></div></div>
    <div class="body">${empty?'':chips()}${empty?NODATA():listBlock(items,'loy',S.month===null?'':fflag(`${lbl} points · ${MON[S.month]} ${S.year}`,'clearmonth'))}</div>`;
 }
@@ -718,6 +739,7 @@ const STEPS=[
   ['Empty · Loyalty (2024)',()=>{S.stack=['more','history'];S.tab='loyalty';S.year=2024;S.sheet=null}],
   ['Empty · All (2023)',()=>{S.stack=['more','history'];S.tab='all';S.year=2023;S.sheet=null}],
   ['Empty · Savings (2023)',()=>{S.stack=['more','history'];S.tab='savings';S.year=2023;S.sheet=null;S.sview='donut'}],
+  ['2027 · Jan, Feb only',()=>{S.stack=['more','history'];S.tab='all';S.year=2027;S.sheet=null}],
 ];
 const flow=document.getElementById('flow');
 flow.innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><b>${i+1}</b>${s[0]}</button></li>`).join('');
@@ -725,7 +747,7 @@ flow.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
   Object.assign(S,{vert:'all',chan:'all',month:null,metric:'earned',smonth:null,scat:'all',shown:6,tip:false,loading:false});
   STEPS[i][1]();S.open=firstExpandable();render('push')});
 function markFlow(){
-  const sc=cur(),none=!yearTx().length;let i=sc==='order'?-1:sc==='more'?0:sc==='trend'?5:S.sheet==='year'?6:none&&S.tab!=='loyalty'?(S.tab==='all'?8:9):S.tab==='all'?1:S.tab==='loyalty'?(hasLoyalty()?2:7):(S.sview==='arc'?4:3);
+  const sc=cur(),none=!yearTx().length;let i=sc==='order'?-1:sc==='more'?0:sc==='trend'?5:S.sheet==='year'?6:S.year===2027?10:none&&S.tab!=='loyalty'?(S.tab==='all'?8:9):S.tab==='all'?1:S.tab==='loyalty'?(hasLoyalty()?2:7):(S.sview==='arc'?4:3);
   flow.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));
 }
 
